@@ -1,0 +1,97 @@
+# Project 2: AWS EC2 Node.js Deployment with Nginx Reverse Proxy
+
+## Overview
+This project demonstrates how to deploy a Node.js web application on an AWS EC2 Ubuntu instance. It includes process management using PM2 and a production-style setup using Nginx as a reverse proxy.
+
+The goal is to simulate a real-world cloud deployment workflow used in production environments.
+
+---
+
+## Architecture
+
+User → Nginx (Port 80) → Node.js App (PM2 on Port 3000)
+
+---
+
+## AWS Services Used
+- Amazon EC2 (Elastic Compute Cloud)
+- Security Groups (Firewall rules)
+- Ubuntu Server
+
+---
+
+## Technologies Used
+- Node.js
+- Express.js
+- PM2 (Process Manager)
+- Nginx (Reverse Proxy)
+- Linux (Ubuntu)
+
+---
+
+## Project Setup Steps
+
+### 1. EC2 Setup
+- Launched an Ubuntu EC2 instance on AWS
+- Configured security group to allow SSH (22), HTTP (80), and custom port (3000)
+
+### 2. Server Connection
+- Connected to EC2 instance using SSH
+
+### 3. Environment Setup
+- Installed Node.js and npm
+- Initialized Node.js project
+
+### 4. Application Development
+- Built a simple Express.js server
+- Configured route to return a response on "/"
+
+### 5. Process Management
+- Installed PM2 globally
+- Used PM2 to run the Node.js application in the background
+- Ensured application restarts automatically if it crashes
+
+### 6. Reverse Proxy Setup
+- Installed and configured Nginx
+- Set up reverse proxy from port 80 to port 3000
+- Enabled public access without specifying port
+
+---
+
+## Application Access
+
+http://16.171.249.189/
+
+---
+
+## Key Learnings
+
+- How cloud servers (EC2) work
+- Deploying backend applications on Linux servers
+- Managing Node.js applications in production using PM2
+- Using Nginx as a reverse proxy
+- Basic DevOps workflow and deployment structure
+
+---
+
+## Challenges Solved
+
+- Handling application persistence after SSH logout (PM2)
+- Exposing Node.js app to the internet securely (Nginx reverse proxy)
+- Managing AWS security group configurations
+
+---
+
+## Future Improvements
+
+- Add CI/CD pipeline using GitHub Actions
+- Deploy using Docker containers
+- Add HTTPS using SSL (Let’s Encrypt)
+- Integrate database (RDS or MongoDB)
+- Use Terraform for infrastructure automation
+
+---
+
+## Author
+
+Built as part of a Cloud Computing learning journey focused on AWS and DevOps fundamentals.
